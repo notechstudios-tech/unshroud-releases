@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Tell if an AirTag or Other Tracker Is Following You on Android — Unshroud Guide</title>
+  <meta name="description" content="Find AirTags, Tile, Samsung SmartTag and other Bluetooth trackers near you on Android, get warned if one travels with you, play a sound on it and find it, with the free Unshroud app.">
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/guides/tracker-following-me/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Tell if an AirTag or Other Tracker Is Following You on Android">
+  <meta property="og:description" content="Find AirTags, Tile, Samsung SmartTag and other Bluetooth trackers near you on Android, get warned if one travels with you, play a sound on it and find it, with the free Unshroud app.">
+  <meta property="og:url" content="https://www.notechstudios.com/unshroud-releases/guides/tracker-following-me/">
+  <meta property="og:image" content="https://www.notechstudios.com/unshroud-releases/unshroud_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Tell if an AirTag or Other Tracker Is Following You on Android",
+      "description": "Find AirTags, Tile, Samsung SmartTag and other Bluetooth trackers near you on Android, get warned if one travels with you, play a sound on it and find it, with the free Unshroud app.",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Unshroud",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/unshroud-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/unshroud-releases/guides/tracker-following-me/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Unshroud",
+          "item": "https://www.notechstudios.com/unshroud-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/unshroud-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Tell if an AirTag or tracker is following you"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a> › <a href="https://www.notechstudios.com/unshroud-releases/guides/">Guides</a></nav>
+<header>
+  <img src="../../unshroud_icon.png" alt="Unshroud icon">
+  <div><a class="name" href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+<main>
+  <h1>How to Tell if an AirTag or Other Tracker Is Following You on Android</h1>
+  <p class="meta">Updated December 26, 2026 · Unshroud 1.0.0</p>
+
+  <p class="lead">Item trackers like AirTag, Tile and Samsung SmartTag broadcast over Bluetooth all the time. Unshroud shows the ones around you, warns you if one keeps turning up wherever you go, and helps you find it.</p>
+  <h2>See trackers near you</h2>
+  <ol class="steps">
+    <li>Open Unshroud and go to <span class="ui">Wireless</span> → <span class="ui">Bluetooth</span>. Allow nearby devices when Android asks.</li>
+    <li>Look for the <span class="ui">Trackers nearby</span> section. It says how many there are and whether any is following you.</li>
+    <li><strong>Seeing trackers nearby is normal</strong> in a home, office, café or bus: most belong to people around you.</li>
+  </ol>
+  <a class="cta" href="https://www.notechstudios.com/unshroud-releases/">Get Unshroud, free</a>
+  <h2>Get warned if one follows you</h2>
+  <p>Turn on <span class="ui">Tracker alerts</span> (at the top of the Bluetooth list, or in Settings). Unshroud then checks every few minutes and only flags a tracker that isn't yours, is away from its owner, and has been with you in at least three places over 400 m apart for 10 minutes or more. That's what separates a tracker in your bag from one on the next table.</p>
+  <ul>
+    <li>With location allowed <span class="ui">Allow all the time</span>, it checks even when Unshroud is closed, every 15 minutes.</li>
+    <li>Sightings are kept on your phone for 24 hours and never sent.</li>
+    <li>Your phone's own unknown-tracker alerts work alongside Unshroud.</li>
+  </ul>
+  <h2>Find it</h2>
+  <ol class="steps">
+    <li>Open the tracker in Unshroud.</li>
+    <li>Tap <span class="ui">Play a sound on it</span>. Trackers that support the cross-platform anti-stalking standard will beep.</li>
+    <li>Use <span class="ui">Find it (hot / cold)</span>: walk around and watch the signal get stronger as you get closer.</li>
+  </ol>
+  <p>If you don't know whose it is, removing its battery stops it. If you feel unsafe, contact the police and keep the tracker as evidence.</p>
+  <h2>Privacy</h2>
+  <p>Unshroud only listens to what trackers broadcast. It uses your approximate location only to know that you've moved between places, and keeps it on your phone for 24 hours.</p>
+
+  <h2>More Unshroud guides</h2>
+  <ul>
+    <li><a href="../find-hidden-cameras/">How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</a></li>
+    <li><a href="../hidden-camera-infrared/">How to Find Hidden Night-Vision Cameras with Your Phone's Camera</a></li>
+    <li><a href="../whos-on-my-wifi/">How to See Who's Connected to Your Wi-Fi on Android</a></li>
+    <li><a href="../new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a></li>
+    <li><a href="../drones-near-me/">How to See Drones Flying Near You with Your Phone (Remote ID)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/unshroud-releases/guides/">Unshroud Help &amp; Guides</a>, or the full feature list in Unshroud's <a href="https://www.notechstudios.com/unshroud-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

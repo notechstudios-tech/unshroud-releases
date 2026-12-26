@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to See Who's Connected to Your Wi-Fi on Android — Unshroud Guide</title>
+  <meta name="description" content="See every device connected to your Wi-Fi on Android, with real names and types (TVs, phones, printers, cameras), find unknown devices, and get alerts when something new joins, with the free Unshroud app. No router login needed.">
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/guides/whos-on-my-wifi/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to See Who's Connected to Your Wi-Fi on Android">
+  <meta property="og:description" content="See every device connected to your Wi-Fi on Android, with real names and types (TVs, phones, printers, cameras), find unknown devices, and get alerts when something new joins, with the free Unshroud app. No router login needed.">
+  <meta property="og:url" content="https://www.notechstudios.com/unshroud-releases/guides/whos-on-my-wifi/">
+  <meta property="og:image" content="https://www.notechstudios.com/unshroud-releases/unshroud_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to See Who's Connected to Your Wi-Fi on Android",
+      "description": "See every device connected to your Wi-Fi on Android, with real names and types (TVs, phones, printers, cameras), find unknown devices, and get alerts when something new joins, with the free Unshroud app. No router login needed.",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Unshroud",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/unshroud-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/unshroud-releases/guides/whos-on-my-wifi/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Unshroud",
+          "item": "https://www.notechstudios.com/unshroud-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/unshroud-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "See who's connected to your Wi-Fi"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a> › <a href="https://www.notechstudios.com/unshroud-releases/guides/">Guides</a></nav>
+<header>
+  <img src="../../unshroud_icon.png" alt="Unshroud icon">
+  <div><a class="name" href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+<main>
+  <h1>How to See Who's Connected to Your Wi-Fi on Android</h1>
+  <p class="meta">Updated December 26, 2026 · Unshroud 1.0.0</p>
+
+  <p class="lead">Unshroud lists every device on the Wi-Fi you're connected to, with a real name and type instead of a bare address, and tells you which ones are new. You don't need to log in to your router.</p>
+  <h2>See the devices on your Wi-Fi</h2>
+  <ol class="steps">
+    <li>Connect your phone to your Wi-Fi and open Unshroud. Allow nearby devices and location when Android asks (Android needs location for Wi-Fi scans; Unshroud doesn't keep it).</li>
+    <li>Tap the <span class="ui">Devices</span> tab. In a few seconds, devices appear grouped by type: <span class="ui">Network</span>, <span class="ui">Phones & computers</span>, <span class="ui">TV & media</span>, <span class="ui">Smart home</span>, <span class="ui">Printers & cameras</span> and <span class="ui">Other</span>.</li>
+    <li><strong>Search or sort</strong> with the box at the top: search finds hidden details too (maker, model, address).</li>
+    <li><strong>Tap a device</strong> to see what it is and what you can do with it: printer ink, TV and speaker controls, shared files, its settings page, an open-ports check.</li>
+  </ol>
+  <a class="cta" href="https://www.notechstudios.com/unshroud-releases/">Get Unshroud, free</a>
+  <h2>Find devices you don't recognise</h2>
+  <p>The first scan of your home network learns what's normal. After that, anything new appears at the top under <span class="ui">New on your network</span>, with when it joined.</p>
+  <ul>
+    <li>Open it and look at <span class="ui">Is this yours?</span>: what it is, who made it, and when it joined.</li>
+    <li>If it's yours, tap <span class="ui">Yes, mark as known</span> or <span class="ui">Name it</span>. <span class="ui">Mark all known</span> accepts them all.</li>
+    <li>If you don't recognise it, change your Wi-Fi password in your router's settings to remove it.</li>
+  </ul>
+  <h2>Why some devices have odd names</h2>
+  <p>Phones and laptops often hide their name and use a random hardware address for privacy, so they may show as just "Phone / tablet". Unshroud uses everything a device announces (its name, maker, model and services) to name it, and you can rename anything; your names stay on your phone.</p>
+  <h2>Get told when something new joins</h2>
+  <p>Unshroud can check in the background and notify you. See <a href="../new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a>.</p>
+  <h2>Privacy</h2>
+  <p>Unshroud only reads what devices announce on your network and never tries passwords on them. Nothing leaves your phone.</p>
+
+  <h2>More Unshroud guides</h2>
+  <ul>
+    <li><a href="../find-hidden-cameras/">How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</a></li>
+    <li><a href="../hidden-camera-infrared/">How to Find Hidden Night-Vision Cameras with Your Phone's Camera</a></li>
+    <li><a href="../new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a></li>
+    <li><a href="../tracker-following-me/">How to Tell if an AirTag or Other Tracker Is Following You on Android</a></li>
+    <li><a href="../drones-near-me/">How to See Drones Flying Near You with Your Phone (Remote ID)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/unshroud-releases/guides/">Unshroud Help &amp; Guides</a>, or the full feature list in Unshroud's <a href="https://www.notechstudios.com/unshroud-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unshroud — Find Hidden Cameras, Trackers &amp; Devices on Your Wi-Fi (Android) by NoTech Studios</title>
+  <meta name="description" content="Unshroud is a free Android app that checks any room or network in a minute: hidden cameras, trackers following you, unknown devices on your Wi-Fi, drones overhead, fake cell towers and weak spots, all on your phone with nothing sent. No ads, no tracking." />
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.notechstudios.com/unshroud-releases/" />
+  <meta property="og:title" content="Unshroud — See what's hiding around you" />
+  <meta property="og:description" content="Unshroud is a free Android app that checks any room or network in a minute: hidden cameras, trackers following you, unknown devices on your Wi-Fi, drones overhead, fake cell towers and weak spots, all on your phone with nothing sent. No ads, no tracking." />
+  <meta property="og:image" content="https://www.notechstudios.com/unshroud-releases/unshroud_icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Unshroud",
+    "operatingSystem": "Android",
+    "applicationCategory": "SecurityApplication",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "name": "NoTech Studios",
+      "url": "https://www.notechstudios.com/"
+    },
+    "description": "Unshroud is a free Android app that checks any room or network in a minute: hidden cameras, trackers following you, unknown devices on your Wi-Fi, drones overhead, fake cell towers and weak spots, all on your phone with nothing sent. No ads, no tracking.",
+    "featureList": [
+      "Rental sweep: check a hotel room or Airbnb for hidden cameras, trackers and ultrasonic beacons",
+      "Camera light check for night-vision cameras",
+      "See every device on your Wi-Fi, with alerts when a new one joins",
+      "Tracker detection: AirTag, Tile, SmartTag and Find My Device trackers following you",
+      "Wi-Fi network scanner with distance (Wi-Fi RTT), channel analyzer and coverage map",
+      "Bluetooth scanner with live sensor readings and a hot/cold finder",
+      "Drone Remote ID receiver (Bluetooth and Wi-Fi)",
+      "Cell tower viewer with 2G-downgrade (fake base station) warning",
+      "GPS jamming and spoofing check",
+      "Known security holes for your devices (NVD, opt-in)",
+      "Router port-forward and internet exposure audit",
+      "Internet health, double NAT, CGNAT and DNS redirect checks",
+      "NFC tag reader",
+      "Places and sightings log kept on the phone"
+    ],
+    "softwareVersion": "1.0.0",
+    "url": "https://www.notechstudios.com/unshroud-releases/",
+    "image": "https://www.notechstudios.com/unshroud-releases/unshroud_icon.png"
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      min-height: 100vh;
+    }
+
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 32px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    .site-nav a {
+      color: #888;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.15s;
+    }
+
+    .site-nav a:hover { color: #f0f0f0; }
+
+    header {
+      background: #111;
+      border-bottom: 1px solid #222;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    header img.icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header span {
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+    }
+
+    .hero h2 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #aaa;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: #4da3ff;
+      color: #111;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .download-btn:hover { background: #74b8ff; }
+
+    .version-note {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: #555;
+    }
+
+    .features {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4da3ff;
+      text-decoration: none;
+    }
+
+    .card-link:hover { text-decoration: underline; }
+
+    .feature.wide {
+      grid-column: 1 / -1;
+    }
+
+    .feature {
+      background: #161616;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 24px;
+    }
+
+    .feature .icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .feature h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .feature p {
+      font-size: 0.88rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .screenshots {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .screenshots h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .screenshot-grid img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #222;
+    }
+
+    @media (max-width: 760px) {
+      .screenshot-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .specs {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    .specs h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .specs-intro {
+      color: #888;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .specs h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 22px 0 8px;
+    }
+
+    .specs ul {
+      padding-left: 20px;
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .specs li {
+      margin-bottom: 4px;
+    }
+
+    .specs a {
+      color: inherit;
+    }
+
+    .install {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    .install h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .install ol {
+      padding-left: 20px;
+      color: #aaa;
+      line-height: 2;
+      font-size: 0.95rem;
+    }
+
+    .install ol li a {
+      color: #4da3ff;
+    }
+
+    .support {
+      text-align: center;
+      padding: 40px 24px 20px;
+    }
+
+    .support p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 14px;
+    }
+
+    .kofi-btn {
+      display: inline-block;
+      background: #1a6fd4;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .kofi-btn:hover { background: #3385e0; }
+
+    .secondary-btn {
+      display: inline-block;
+      margin-left: 10px;
+      color: #4da3ff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 24px;
+      border: 1px solid #2a3b55;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .secondary-btn:hover { border-color: #4da3ff; }
+
+    .install h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 28px 0 10px;
+    }
+
+    .install p {
+      color: #aaa;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .install code {
+      background: #1a1a1a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+
+    .os-tabs { display: flex; gap: 8px; margin: 4px 0 14px; flex-wrap: wrap; }
+    .os-tabs button {
+      background: none; color: #aaa; font: inherit; font-size: 0.9rem; font-weight: 600;
+      padding: 7px 16px; border: 1px solid #2a3b55; border-radius: 8px; cursor: pointer;
+    }
+    .os-tabs button[aria-selected="true"] { background: #4da3ff; border-color: #4da3ff; color: #111; }
+    .os-panel[hidden] { display: none; }
+    .detected { font-size: 0.85rem; color: #666; margin-bottom: 6px; }
+    .cmd {
+      display: flex; align-items: flex-start; gap: 8px; background: #1a1a1a;
+      border: 1px solid #262626; border-radius: 8px; padding: 10px 12px; margin: 6px 0 4px;
+    }
+    .cmd code { background: none; padding: 0; flex: 1; word-break: break-all; line-height: 1.5; color: #ddd; }
+    .cmd button {
+      background: #2a3b55; color: #ddd; border: 0; border-radius: 6px; padding: 4px 10px;
+      font: inherit; font-size: 0.8rem; cursor: pointer; white-space: nowrap;
+    }
+    .install details { margin-top: 14px; color: #888; font-size: 0.9rem; }
+    .install details summary { cursor: pointer; }
+    .install details ul { padding-left: 20px; line-height: 1.9; margin-top: 6px; }
+    .install details a { color: #4da3ff; }
+
+    footer {
+      border-top: 1px solid #1a1a1a;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: #444;
+    }
+  </style>
+
+</head>
+<body>
+<nav class="site-nav">
+  <a href="https://www.notechstudios.com/">&larr; All NoTech Studios apps</a>
+  <a href="https://www.notechstudios.com/unshroud-releases/guides/">Help &amp; Guides</a>
+</nav>
+<header>
+  <img class="icon" src="unshroud_icon.png" alt="Unshroud icon" />
+  <div>
+    <h1>Unshroud</h1>
+    <span>by NoTech Studios</span>
+  </div>
+</header>
+<section class="hero">
+  <h2>See what's hiding<br>around you.</h2>
+  <p>Check any room or network in a minute: hidden cameras, trackers, unknown devices and weak spots, all on your phone, nothing sent.</p>
+  <a class="download-btn" href="https://github.com/notechstudios-tech/unshroud-releases/releases/latest/download/app-release.apk">
+    Download
+  </a>
+  <div class="version-note">Android 10+ &nbsp;·&nbsp; Free &nbsp;·&nbsp; No ads &nbsp;·&nbsp; No tracking</div>
+  <div class="obtainium" style="margin-top:16px">
+    <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/notechstudios-tech/unshroud-releases" title="Install with Obtainium to get automatic updates from GitHub"><img src="/badge_obtainium.png" alt="Get it on Obtainium" height="54" /></a>
+  </div>
+</section>
+<section class="features">
+  <div class="feature">
+    <div class="icon">&#127976;</div>
+    <h3>Rental Sweep</h3>
+    <p>One button checks a hotel room or rental for cameras on the Wi-Fi, camera networks, Bluetooth cameras, trackers and hidden ultrasonic beacons, then guides a lights-off camera-light check.</p>
+    <a class="card-link" href="https://www.notechstudios.com/unshroud-releases/guides/find-hidden-cameras/">How to check a rental for hidden cameras &rarr;</a>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128421;</div>
+    <h3>Who's on Your Wi-Fi</h3>
+    <p>Every device on your network with a real name and type, a heads-up when something new joins, and what you can do with each one: printer ink, TV remote, file shares, its settings page.</p>
+    <a class="card-link" href="https://www.notechstudios.com/unshroud-releases/guides/whos-on-my-wifi/">How to see who's on your Wi-Fi &rarr;</a>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128205;</div>
+    <h3>Trackers Following You</h3>
+    <p>See the Bluetooth trackers around you, get warned if one travels with you, make it play a sound, and find it as you walk closer.</p>
+    <a class="card-link" href="https://www.notechstudios.com/unshroud-releases/guides/tracker-following-me/">How to tell if a tracker is following you &rarr;</a>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128246;</div>
+    <h3>Wi-Fi &amp; Bluetooth Around You</h3>
+    <p>Every network and gadget nearby in plain words: routers, phone hotspots, printers, cars, speakers, sensors with their live readings, and how far away each one is.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128641;</div>
+    <h3>Drones, Cell Towers &amp; GPS</h3>
+    <p>Drones broadcasting where they and their pilot are, the cell towers your phone hears (with a warning if it's pushed onto 2G), and signs of GPS jamming.</p>
+  </div>
+  <div class="feature">
+    <div class="icon">&#128737;</div>
+    <h3>Is Your Network Safe?</h3>
+    <p>A plain-language security check: open ports, devices exposed to the internet, look-alike networks, known security holes in your devices, and whether your router has changed.</p>
+  </div>
+  <div class="feature wide">
+    <div class="icon">&#128274;</div>
+    <h3>Nothing Leaves Your Phone</h3>
+    <p>Unshroud only reads what's already being broadcast around you or published on your own network. It never breaks into anything, and it has no accounts, ads or analytics. The few online lookups are off until you turn them on.</p>
+  </div>
+</section>
+<section class="screenshots">
+  <h2>Screenshots</h2>
+  <div class="screenshot-grid">
+    <img src="screenshot1.png" alt="Unshroud home screen: network status, a new device and what's around you" />
+    <img src="screenshot2.png" alt="Devices on the network, grouped by type, with a new device at the top" />
+    <img src="screenshot3.png" alt="Wi-Fi networks nearby with type, distance and signal" />
+    <img src="screenshot4.png" alt="Bluetooth devices nearby: your own, sensors with readings, and trackers" />
+    <img src="screenshot5.png" alt="A drone flying nearby on a map, with its pilot's reported spot" />
+    <img src="screenshot6.png" alt="Rental sweep results: what was checked and what to look at" />
+  </div>
+</section>
+<section class="install">
+  <h2>How to install</h2>
+  <ol>
+    <li><a href="https://github.com/notechstudios-tech/unshroud-releases/releases/latest/download/app-release.apk">Download</a> the app to your Android device.</li>
+    <li>Open your device <strong>Settings → Security</strong> and enable <strong>Install unknown apps</strong> for your browser or Files app.</li>
+    <li>Open the downloaded APK file and tap <strong>Install</strong>.</li>
+    <li>Launch <strong>Unshroud</strong> and tap <strong>Take a look around</strong>. It asks for each permission (Wi-Fi, Bluetooth, location) only when a feature needs it, and says why.</li>
+  </ol>
+  <h3>Privacy</h3>
+  <p>Unshroud doesn't collect or share any personal data and has no servers. What it keeps (names you give devices, your home network's known devices, settings, and the optional places log) stays on your phone, and "Erase everything" in Settings removes it. Online lookups are off by default: if you turn them on, the maker lookup sends half of a device's hardware address, and the security-hole lookup sends only a device's maker and model to the US National Vulnerability Database. The speed test, when you run it, downloads a test file from Cloudflare. Full details are in the <a href="https://www.notechstudios.com/privacy/#unshroud" style="color:#4da3ff">privacy policy</a>.</p>
+</section>
+<section class="specs" id="guides">
+  <h2>Help &amp; Guides</h2>
+  <ul>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/find-hidden-cameras/">How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</a></li>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/hidden-camera-infrared/">How to Find Hidden Night-Vision Cameras with Your Phone's Camera</a></li>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/whos-on-my-wifi/">How to See Who's Connected to Your Wi-Fi on Android</a></li>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a></li>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/tracker-following-me/">How to Tell if an AirTag or Other Tracker Is Following You on Android</a></li>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/drones-near-me/">How to See Drones Flying Near You with Your Phone (Remote ID)</a></li>
+    <li><a href="https://www.notechstudios.com/unshroud-releases/guides/">All Unshroud guides</a></li>
+  </ul>
+</section>
+<section class="specs" id="technical-details">
+  <h2>Technical details</h2>
+  <p class="specs-intro">Everything Unshroud reads and does, for the curious. It's receive-only: it reads broadcasts and what your own devices publish, and never tries passwords, exploits devices or reads other people's traffic.</p>
+
+  <h3>Devices on your network</h3>
+  <ul>
+    <li>Discovery: ping sweep, mDNS / DNS-SD (incl. a raw service meta-query), SSDP with UPnP device descriptions, NetBIOS, LLMNR, WS-Discovery, smart-home discovery, IPv6 neighbours folded into one device</li>
+    <li>Device type, maker and model from announced names, TXT records, UPnP descriptions, web-page banners and the hardware-address prefix (built-in database, optional online lookup)</li>
+    <li>New-device watchdog: per-network baseline, "joined N ago", optional background checks with notifications; stable device identity across address changes</li>
+    <li>Device pages: printer status and ink (IPP), Chromecast / DIAL / Roku / Fire TV control, DLNA media browse and play-to, SMB file shares, web page, Wake-on-LAN, TLS certificates, expanded and custom port scans, FTP / RTSP / media-server probes</li>
+    <li>Offline alerts and online history for chosen devices; network chatter listener (multicast and broadcast announcements only)</li>
+  </ul>
+
+  <h3>Security</h3>
+  <ul>
+    <li>Security overview: open and risky ports, unencrypted services, router port forwards and public address (UPnP IGD, read-only), expiring or self-signed certificates</li>
+    <li>Known security holes per device model from the NVD (CVE records with CPE matching, version ranges and CISA Known Exploited flags), opt-in</li>
+    <li>Look-alike ("evil twin") Wi-Fi networks, open networks, WPS, WPA2/WPA3 and management-frame protection</li>
+    <li>Router-swap warning when the device answering as your router changes identity on your own Wi-Fi</li>
+  </ul>
+
+  <h3>Wi-Fi</h3>
+  <ul>
+    <li>Networks grouped by name and access point; kinds: your network, mesh, router, phone and mobile hotspots, Wi-Fi Direct printers and TVs, cars, public and Passpoint hotspots, camera and setup networks</li>
+    <li>Beacon details: Wi-Fi 4–7, bands and channel width, spatial streams, client count and channel load (BSS Load), WPS / Wi-Fi Direct self-description, 802.11k/v/r roaming, country</li>
+    <li>Distance: Wi-Fi RTT (802.11mc fine timing) where the access point supports it, signal-based estimate otherwise</li>
+    <li>Channel analyzer with a plain verdict, signal walk, room-by-room coverage map, and connecting straight to a printer's or camera's own Wi-Fi (DIRECT- networks)</li>
+  </ul>
+
+  <h3>Bluetooth</h3>
+  <ul>
+    <li>Bluetooth LE and classic discovery; paired devices with battery and last-heard place</li>
+    <li>Classification from advertisements, appearance, class of device and service UUIDs: earbuds, watches, cars, speakers, TVs, beacons, trackers (AirTag / Find My, Tile, SmartTag, Google Find My Device and others)</li>
+    <li>"Following you" detection (opt-in), tracker play-sound (DULT non-owner protocol), Find Me beep, hot/cold finder</li>
+    <li>Live sensor readings from BTHome, Xiaomi (PVVX / ATC custom firmware), Govee and ThermoPro thermometers; GATT battery and device information</li>
+  </ul>
+
+  <h3>Drones, cell and GPS</h3>
+  <ul>
+    <li>Drone Remote ID (ASTM F3411 / ASD-STAN): Bluetooth legacy and long range, Wi-Fi beacon and Wi-Fi Aware; position, height, speed, pilot location, serial; optional background alert</li>
+    <li>Cell towers: generation, band, signal and identity of serving and neighbour cells; 2G-downgrade warning (a fake base station sign)</li>
+    <li>GNSS: satellites from GPS, Galileo, GLONASS and BeiDou, signal strength (C/N0) and receiver gain; jamming and spoofing patterns</li>
+  </ul>
+
+  <h3>Room checks</h3>
+  <ul>
+    <li>Rental sweep combining camera, camera-network, Bluetooth, tracker and ultrasonic checks, with a shareable report</li>
+    <li>Camera light check: spots small infrared points (night-vision cameras) in the camera view, analysed on the phone, nothing recorded</li>
+    <li>Hidden sounds: listens at 17.5–22 kHz for ultrasonic beacon bursts, analysed and discarded a tenth of a second at a time</li>
+    <li>NFC: reads open tags (links, Wi-Fi logins without the password, contacts) and warns about unlocked tags; bank and transit cards are only named</li>
+  </ul>
+
+  <h3>Internet and this phone</h3>
+  <ul>
+    <li>Internet health: router response time, packet loss, outages over 24 hours, optional speed test (Cloudflare)</li>
+    <li>Path to the internet: double router (double NAT), carrier-grade NAT, DNS redirection, Private DNS, IPv6</li>
+    <li>Traffic: where this phone's own apps connect, via an on-device VPN; captures saved as standard pcap files</li>
+    <li>What you're broadcasting: what your phone and Wi-Fi reveal to people nearby</li>
+    <li>Places &amp; sightings log (opt-in, 30 days, on the phone): what was around you where, and anything seen in several places</li>
+    <li>Home-screen widget and quick-settings tracker scan</li>
+  </ul>
+
+  <h3>Requirements</h3>
+  <ul>
+    <li>Android 10 or newer. Wi-Fi RTT, Wi-Fi Aware, Bluetooth long range, NFC and receiver gain reports depend on the phone's hardware.</li>
+  </ul>
+</section>
+<div class="support">
+  <p>Enjoying the app? Consider buying me a coffee!</p>
+  <a class="kofi-btn" href="https://ko-fi.com/notechstudios" target="_blank">&#9749; Tips and Donations</a>
+</div>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp;
+  <a href="https://www.notechstudios.com/privacy/" style="color:#444">Privacy Policy</a>
+</footer>
+</body>
+</html>

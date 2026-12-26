@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to See Drones Flying Near You with Your Phone (Remote ID) — Unshroud Guide</title>
+  <meta name="description" content="Most drones must broadcast Remote ID: where they are, how high, and where the pilot is. See drones near you on an Android phone, point at them with the compass, and get alerts, with the free Unshroud app.">
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/guides/drones-near-me/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to See Drones Flying Near You with Your Phone (Remote ID)">
+  <meta property="og:description" content="Most drones must broadcast Remote ID: where they are, how high, and where the pilot is. See drones near you on an Android phone, point at them with the compass, and get alerts, with the free Unshroud app.">
+  <meta property="og:url" content="https://www.notechstudios.com/unshroud-releases/guides/drones-near-me/">
+  <meta property="og:image" content="https://www.notechstudios.com/unshroud-releases/unshroud_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to See Drones Flying Near You with Your Phone (Remote ID)",
+      "description": "Most drones must broadcast Remote ID: where they are, how high, and where the pilot is. See drones near you on an Android phone, point at them with the compass, and get alerts, with the free Unshroud app.",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Unshroud",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/unshroud-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/unshroud-releases/guides/drones-near-me/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Unshroud",
+          "item": "https://www.notechstudios.com/unshroud-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/unshroud-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "See drones flying near you (Remote ID)"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a> › <a href="https://www.notechstudios.com/unshroud-releases/guides/">Guides</a></nav>
+<header>
+  <img src="../../unshroud_icon.png" alt="Unshroud icon">
+  <div><a class="name" href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+<main>
+  <h1>How to See Drones Flying Near You with Your Phone (Remote ID)</h1>
+  <p class="meta">Updated December 26, 2026 · Unshroud 1.0.0</p>
+
+  <p class="lead">In the US, the EU and many other places, drones must broadcast a <strong>Remote ID</strong> signal over Bluetooth or Wi-Fi: who they are, where they are, how high they fly, and where the pilot is. Any phone nearby can receive it. Unshroud shows those drones on a map.</p>
+  <h2>See drones near you</h2>
+  <ol class="steps">
+    <li>Open Unshroud and go to <span class="ui">Wireless</span> → <span class="ui">Drones</span>. Allow nearby devices and location when Android asks.</li>
+    <li>Unshroud listens on Bluetooth (including long range, on phones that support it), Wi-Fi beacons and Wi-Fi Aware. Drones appear under <span class="ui">In the air</span> or <span class="ui">On the ground</span>, with their distance.</li>
+    <li><strong>The map</strong> is centred on you: the drone, its recent path, and the pilot's reported spot.</li>
+    <li>Tap a drone for its height, speed and direction, how long it's been in the air, its type and serial number, and the pilot's location as it was broadcast.</li>
+  </ol>
+  <a class="cta" href="https://www.notechstudios.com/unshroud-releases/">Get Unshroud, free</a>
+  <h2>Find it in the sky</h2>
+  <p>On a drone's page, <span class="ui">Point me at it</span> turns an arrow toward it using your phone's compass, and tells you how high to look. <span class="ui">Open in maps</span> shows its position in your maps app.</p>
+  <h2>Get an alert</h2>
+  <p>In Settings, under <span class="ui">Alerts</span>, turn on <span class="ui">Drones nearby</span>. Unshroud uses a low-power Bluetooth filter that Android runs for it, so it can tell you about a drone in the air even when the app is closed.</p>
+  <h2>Why you might not see a drone</h2>
+  <ul>
+    <li><strong>Small drones</strong> (under 250 g) often don't have to broadcast.</li>
+    <li>Broadcast range is usually a few hundred metres; buildings shorten it.</li>
+    <li>Rules differ by country, and some regions use other formats.</li>
+  </ul>
+  <h2>Privacy</h2>
+  <p>Remote ID is broadcast openly so anyone nearby can check what's flying. Unshroud only receives it and keeps nothing unless you turn on its on-phone places log.</p>
+
+  <h2>More Unshroud guides</h2>
+  <ul>
+    <li><a href="../find-hidden-cameras/">How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</a></li>
+    <li><a href="../hidden-camera-infrared/">How to Find Hidden Night-Vision Cameras with Your Phone's Camera</a></li>
+    <li><a href="../whos-on-my-wifi/">How to See Who's Connected to Your Wi-Fi on Android</a></li>
+    <li><a href="../new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a></li>
+    <li><a href="../tracker-following-me/">How to Tell if an AirTag or Other Tracker Is Following You on Android</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/unshroud-releases/guides/">Unshroud Help &amp; Guides</a>, or the full feature list in Unshroud's <a href="https://www.notechstudios.com/unshroud-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

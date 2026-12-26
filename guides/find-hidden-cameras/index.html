@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone — Unshroud Guide</title>
+  <meta name="description" content="Check a rental, hotel room or Airbnb for hidden cameras in about a minute with your Android phone: cameras on the Wi-Fi, camera networks and Bluetooth cameras nearby, trackers and ultrasonic beacons, then a lights-off camera-light check, with the free Unshroud app.">
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/guides/find-hidden-cameras/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone">
+  <meta property="og:description" content="Check a rental, hotel room or Airbnb for hidden cameras in about a minute with your Android phone: cameras on the Wi-Fi, camera networks and Bluetooth cameras nearby, trackers and ultrasonic beacons, then a lights-off camera-light check, with the free Unshroud app.">
+  <meta property="og:url" content="https://www.notechstudios.com/unshroud-releases/guides/find-hidden-cameras/">
+  <meta property="og:image" content="https://www.notechstudios.com/unshroud-releases/unshroud_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone",
+      "description": "Check a rental, hotel room or Airbnb for hidden cameras in about a minute with your Android phone: cameras on the Wi-Fi, camera networks and Bluetooth cameras nearby, trackers and ultrasonic beacons, then a lights-off camera-light check, with the free Unshroud app.",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Unshroud",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/unshroud-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/unshroud-releases/guides/find-hidden-cameras/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Unshroud",
+          "item": "https://www.notechstudios.com/unshroud-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/unshroud-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Check a hotel room or Airbnb for hidden cameras"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a> › <a href="https://www.notechstudios.com/unshroud-releases/guides/">Guides</a></nav>
+<header>
+  <img src="../../unshroud_icon.png" alt="Unshroud icon">
+  <div><a class="name" href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+<main>
+  <h1>How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</h1>
+  <p class="meta">Updated December 26, 2026 · Unshroud 1.0.0</p>
+
+  <p class="lead">Most hidden cameras need a wireless connection to be useful to whoever put them there, and that connection is something your phone can see. Unshroud's <strong>Rental sweep</strong> checks a room for those signals in about a minute, then helps you look for the infrared lights night-vision cameras use.</p>
+  <div class="box">
+    <p><strong>What the sweep checks:</strong></p>
+    <ul>
+      <li><strong>Cameras on the Wi-Fi</strong> you're connected to: devices that stream video (RTSP, ONVIF) or come from camera makers</li>
+      <li><strong>Camera networks nearby</strong>: cameras that make their own Wi-Fi, such as ones not yet set up</li>
+      <li><strong>Bluetooth cameras and trackers</strong> close by</li>
+      <li><strong>Hidden sounds</strong>: ultrasonic beacons that some devices use to track people</li>
+      <li><strong>Camera lights</strong>: the infrared glow of night-vision cameras, with the lights off</li>
+    </ul>
+  </div>
+  <h2>Run a rental sweep</h2>
+  <ol class="steps">
+    <li><strong>Connect to the rental's Wi-Fi</strong> if you can. Cameras on that network are the ones most likely to matter.</li>
+    <li>Open Unshroud and go to <span class="ui">Tools</span> → <span class="ui">Rental sweep</span>, then tap <span class="ui">Start sweep</span>. Allow the microphone and nearby devices when Android asks.</li>
+    <li><strong>Stay put for about 30 seconds</strong> while each check runs. Nothing is sent anywhere, and the microphone is used only during its check.</li>
+    <li>For the last step, turn the room lights off and tap <span class="ui">Start light check</span> (or <span class="ui">Skip</span> to do it later).</li>
+    <li><strong>Read the result.</strong> Each check shows a tick, or an item <span class="ui">to look at</span> with what was found. Tap a camera to see what's known about it. <span class="ui">Share report</span> sends the summary to yourself or the host.</li>
+  </ol>
+  <a class="cta" href="https://www.notechstudios.com/unshroud-releases/">Get Unshroud, free</a>
+  <h2>What to do if it finds a camera</h2>
+  <p>A camera on the Wi-Fi isn't automatically a hidden camera: hosts often have doorbells or outdoor cameras, and most booking sites require them to be listed. Unshroud says so: <span class="ui">It may be an outdoor or doorway camera the host has listed, so check the listing.</span></p>
+  <ul>
+    <li><strong>Check the listing</strong> for disclosed cameras and where they are.</li>
+    <li><strong>Find it:</strong> open the camera in Unshroud for its maker and model, then look where that kind of camera would point.</li>
+    <li><strong>Cameras are never allowed in bedrooms or bathrooms</strong> on the major booking sites. If you find one there, or one that wasn't disclosed, contact the host and report it to the booking site.</li>
+  </ul>
+  <p>A camera network nearby (one that makes its own Wi-Fi) may simply belong to a neighbour. A strong signal means it's close: walk around and watch the distance.</p>
+  <h2>The camera light check</h2>
+  <p>Night-vision cameras light the room with infrared, which your eyes can't see but your phone's camera can. See <a href="../hidden-camera-infrared/">How to Find Hidden Night-Vision Cameras with Your Phone's Camera</a> for how to do it well.</p>
+  <h2>What a sweep can't see</h2>
+  <p>A sweep can't prove a room is clear. Cameras that record to a memory card with no wireless at all, ones on a mobile connection, and ones on a different network than yours aren't visible to any app. A clean result is reassuring, and worth combining with a quick look at smoke alarms, clocks, chargers, vents and anything facing the bed or shower.</p>
+  <h2>Privacy</h2>
+  <p>Unshroud only reads what devices already broadcast and what the network you're on publishes. It never connects to a camera's video, guesses passwords or reads anyone's traffic. Sound and camera frames are analysed on your phone and thrown away.</p>
+
+  <h2>More Unshroud guides</h2>
+  <ul>
+    <li><a href="../hidden-camera-infrared/">How to Find Hidden Night-Vision Cameras with Your Phone's Camera</a></li>
+    <li><a href="../whos-on-my-wifi/">How to See Who's Connected to Your Wi-Fi on Android</a></li>
+    <li><a href="../new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a></li>
+    <li><a href="../tracker-following-me/">How to Tell if an AirTag or Other Tracker Is Following You on Android</a></li>
+    <li><a href="../drones-near-me/">How to See Drones Flying Near You with Your Phone (Remote ID)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/unshroud-releases/guides/">Unshroud Help &amp; Guides</a>, or the full feature list in Unshroud's <a href="https://www.notechstudios.com/unshroud-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

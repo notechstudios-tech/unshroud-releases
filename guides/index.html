@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unshroud Help &amp; Guides — Hidden Cameras, Trackers, Wi-Fi Devices and Drones</title>
+  <meta name="description" content="Step-by-step guides for Unshroud: check a room for hidden cameras, see who's on your Wi-Fi, spot trackers following you and see drones nearby, all on Android.">
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/guides/">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a> › Guides</nav>
+
+<header>
+  <img src="../unshroud_icon.png" alt="Unshroud icon">
+  <div><a class="name" href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+
+<main>
+  <h1>Unshroud Help &amp; Guides</h1>
+  <p class="lead">Step-by-step help for seeing what's around you with Unshroud.</p>
+
+  <ul class="guide-list">
+    <li><a href="find-hidden-cameras/"><strong>How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</strong><span>Check a rental, hotel room or Airbnb for hidden cameras in about a minute with your Android phone: cameras on the Wi-Fi, camera networks and Bluetooth cameras nearby, trackers and ultrasonic beacons, then a lights-off camera-light check,.</span></a></li>
+    <li><a href="hidden-camera-infrared/"><strong>How to Find Hidden Night-Vision Cameras with Your Phone's Camera</strong><span>Night-vision cameras glow with infrared light your eyes can't see but your phone camera can. Here's how to sweep a dark room for them with Android and the free Unshroud app, which marks small bright points for you.</span></a></li>
+    <li><a href="whos-on-my-wifi/"><strong>How to See Who's Connected to Your Wi-Fi on Android</strong><span>See every device connected to your Wi-Fi on Android, with real names and types (TVs, phones, printers, cameras), find unknown devices, and get alerts when something new joins,.</span></a></li>
+    <li><a href="new-device-alert/"><strong>How to Get an Alert When a New Device Joins Your Wi-Fi</strong><span>Get a notification on your Android phone when an unknown device joins your home Wi-Fi, without router apps or accounts,.</span></a></li>
+    <li><a href="tracker-following-me/"><strong>How to Tell if an AirTag or Other Tracker Is Following You on Android</strong><span>Find AirTags, Tile, Samsung SmartTag and other Bluetooth trackers near you on Android, get warned if one travels with you, play a sound on it and find it,.</span></a></li>
+    <li><a href="drones-near-me/"><strong>How to See Drones Flying Near You with Your Phone (Remote ID)</strong><span>Most drones must broadcast Remote ID: where they are, how high, and where the pilot is. See drones near you on an Android phone, point at them with the compass, and get alerts,.</span></a></li>
+  </ul>
+
+  <p>Looking for something else? See the full list of features in Unshroud's <a href="https://www.notechstudios.com/unshroud-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>

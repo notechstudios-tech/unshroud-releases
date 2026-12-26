@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K5JTJHEZ1L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Consent Mode: no ad features anywhere; analytics needs opt-in in UK/EU/EEA/CH
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('consent', 'default', { analytics_storage: 'denied', wait_for_update: 500, region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'] });
+    try { var c = localStorage.getItem('nt_consent'); if (c === 'granted' || c === 'denied') gtag('consent', 'update', { analytics_storage: c }); } catch (e) {}
+    gtag('js', new Date());
+    gtag('config', 'G-K5JTJHEZ1L');
+    // Named events for download / store / donate clicks
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var url = a.href, m;
+      if (/obtainium/.test(url)) {
+        m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases/);
+        gtag('event', 'store_click', { app: m ? m[1] : '', store: 'obtainium', link_url: url });
+      } else if ((m = url.match(/github\.com\/[^\/]+\/([^\/]+)-releases\/releases\/.*\/download\/([^\/?#]+)/))) {
+        gtag('event', 'download', { app: m[1], file: m[2], store: 'github', link_url: url });
+      } else if ((m = url.match(/([a-z0-9-]+)\.itch\.io\/([^\/?#]+)/))) {
+        gtag('event', 'store_click', { app: m[2], store: 'itch.io', link_url: url });
+      } else if (/ko-fi\.com/.test(url)) {
+        gtag('event', 'donate_click', { store: 'ko-fi', link_url: url });
+      }
+    });
+  </script>
+  <script src="/consent.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Find Hidden Night-Vision Cameras with Your Phone's Camera — Unshroud Guide</title>
+  <meta name="description" content="Night-vision cameras glow with infrared light your eyes can't see but your phone camera can. Here's how to sweep a dark room for them with Android and the free Unshroud app, which marks small bright points for you.">
+  <link rel="canonical" href="https://www.notechstudios.com/unshroud-releases/guides/hidden-camera-infrared/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="How to Find Hidden Night-Vision Cameras with Your Phone's Camera">
+  <meta property="og:description" content="Night-vision cameras glow with infrared light your eyes can't see but your phone camera can. Here's how to sweep a dark room for them with Android and the free Unshroud app, which marks small bright points for you.">
+  <meta property="og:url" content="https://www.notechstudios.com/unshroud-releases/guides/hidden-camera-infrared/">
+  <meta property="og:image" content="https://www.notechstudios.com/unshroud-releases/unshroud_icon.png">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "How to Find Hidden Night-Vision Cameras with Your Phone's Camera",
+      "description": "Night-vision cameras glow with infrared light your eyes can't see but your phone camera can. Here's how to sweep a dark room for them with Android and the free Unshroud app, which marks small bright points for you.",
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Organization",
+        "name": "NoTech Studios",
+        "url": "https://www.notechstudios.com/"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "name": "Unshroud",
+        "operatingSystem": "Android",
+        "url": "https://www.notechstudios.com/unshroud-releases/"
+      },
+      "mainEntityOfPage": "https://www.notechstudios.com/unshroud-releases/guides/hidden-camera-infrared/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "NoTech Studios",
+          "item": "https://www.notechstudios.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Unshroud",
+          "item": "https://www.notechstudios.com/unshroud-releases/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guides",
+          "item": "https://www.notechstudios.com/unshroud-releases/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Find night-vision cameras with your phone's camera"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<nav class="site-nav"><a href="https://www.notechstudios.com/">NoTech Studios</a> › <a href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a> › <a href="https://www.notechstudios.com/unshroud-releases/guides/">Guides</a></nav>
+<header>
+  <img src="../../unshroud_icon.png" alt="Unshroud icon">
+  <div><a class="name" href="https://www.notechstudios.com/unshroud-releases/">Unshroud</a><span class="sub">Help &amp; Guides</span></div>
+</header>
+<main>
+  <h1>How to Find Hidden Night-Vision Cameras with Your Phone's Camera</h1>
+  <p class="meta">Updated December 26, 2026 · Unshroud 1.0.0</p>
+
+  <p class="lead">Most small cameras sold for home and hidden use have infrared LEDs so they can see in the dark. Those LEDs are invisible to your eyes but show up to a phone camera as small, steady, bright points, often purple or white. Unshroud's <strong>Camera light check</strong> looks for them in the camera view and boxes anything suspicious.</p>
+  <h2>Do a camera light check</h2>
+  <ol class="steps">
+    <li><strong>Turn the room lights off</strong> and close the curtains. Unshroud waits until the room is dark enough: <span class="ui">Turn the room lights off</span>.</li>
+    <li>Open <span class="ui">Tools</span> → <span class="ui">Camera light check</span> and allow the camera.</li>
+    <li><strong>Use the front camera.</strong> Most phones' rear cameras filter out infrared, so Unshroud starts with the front one. If nothing shows, try <span class="ui">Use rear camera</span>.</li>
+    <li><strong>Sweep slowly</strong>, holding the phone a step or two away. Check smoke alarms, clocks, chargers and power strips, vents, shelves, picture frames, and anything that faces the bed or shower.</li>
+    <li>When Unshroud boxes a <strong>bright point</strong>, look at it with your own eyes. If you can't see any light there, but the camera can, it's infrared.</li>
+  </ol>
+  <a class="cta" href="https://www.notechstudios.com/unshroud-releases/">Get Unshroud, free</a>
+  <h2>What a bright point usually is</h2>
+  <ul>
+    <li><strong>Standby and status lights</strong> on TVs, chargers and smoke alarms show up too, but you can see those with your eyes.</li>
+    <li><strong>TV remotes</strong> flash infrared when a button is pressed, not steadily.</li>
+    <li><strong>A steady point you can't see</strong>, especially in something that shouldn't need a light, is worth a closer look.</li>
+  </ul>
+  <h2>Combine it with a rental sweep</h2>
+  <p>The light check is the last step of the <a href="../find-hidden-cameras/">rental sweep</a>, which also looks for cameras on the Wi-Fi and nearby, trackers and ultrasonic beacons. Cameras without night vision, or with the light switched off, won't glow, so the two checks work best together.</p>
+  <h2>Privacy</h2>
+  <p>The camera is used only while this screen is open. Frames are analysed on your phone and never saved or sent.</p>
+
+  <h2>More Unshroud guides</h2>
+  <ul>
+    <li><a href="../find-hidden-cameras/">How to Check a Hotel Room or Airbnb for Hidden Cameras with Your Phone</a></li>
+    <li><a href="../whos-on-my-wifi/">How to See Who's Connected to Your Wi-Fi on Android</a></li>
+    <li><a href="../new-device-alert/">How to Get an Alert When a New Device Joins Your Wi-Fi</a></li>
+    <li><a href="../tracker-following-me/">How to Tell if an AirTag or Other Tracker Is Following You on Android</a></li>
+    <li><a href="../drones-near-me/">How to See Drones Flying Near You with Your Phone (Remote ID)</a></li>
+  </ul>
+  <p>See all <a href="https://www.notechstudios.com/unshroud-releases/guides/">Unshroud Help &amp; Guides</a>, or the full feature list in Unshroud's <a href="https://www.notechstudios.com/unshroud-releases/#technical-details">technical details</a>.</p>
+</main>
+
+<footer>
+  &copy; 2026 NoTech Studios &nbsp;·&nbsp; <a href="https://www.notechstudios.com/privacy/">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
